@@ -11,6 +11,7 @@ import { ErrorBoundary } from 'react-error-boundary';
 import { ColorPicker } from './ColorPicker';
 import { useHashRouter } from './useHashRouter';
 import { Codegen } from './Codegen';
+import { DiscordUI } from './DiscordUI';
 import { useRouter } from './useRouter';
 import { Trans, useTranslation } from 'react-i18next';
 import i18next from 'i18next';
@@ -150,13 +151,16 @@ function App() {
             }}>Clear everything</button></p>
         </div>}
         <ErrorBoundary fallback={<></>}>
-            <Capsule state={state}
-                     stateManager={stateManager}
-                     stateKey={stateKey}
-                     passProps={passProps}
-                     className={Styles.preview}
-                     errors={errors}
-            />
+            <div className={Styles.preview}>
+                <DiscordUI>
+                    <Capsule state={state}
+                             stateManager={stateManager}
+                             stateKey={stateKey}
+                             passProps={passProps}
+                             errors={errors}
+                    />
+                </DiscordUI>
+            </div>
         </ErrorBoundary>
         <div className={Styles.json}>
             <h1>discord.builders — {t('homepage.title')}</h1>

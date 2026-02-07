@@ -5,10 +5,10 @@
 }
 
 .preview {
-  padding: 2rem 4rem;
+  padding: 0;
   border-radius: 8px;
   color: #dcddde;
-  background: #36393f;
+  background: transparent;
   font-family: "gg sans",Whitney,"Noto Sans","Helvetica Neue",Helvetica,Arial,sans-serif;
 
   font-size: 1.6rem;

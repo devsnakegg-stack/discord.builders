@@ -184,6 +184,11 @@ export const displaySlice = createSlice({
 
         setShowThread(state) {
             state.showThread = true;
+        },
+
+        setData(state, action: PayloadAction<Component[]>) {
+            state.data = action.payload;
+            state.isDefault = false;
         }
     }
 })
@@ -229,6 +234,10 @@ export class DisplaySliceManager implements StateManager {
     wrapKey<T>(props: wrapKeyType<T>) {
         this.dispatch(displaySlice.actions.wrapKey(props));
         // console.log("wrapKey", props);
+    }
+
+    setData(data: Component[]) {
+        this.dispatch(displaySlice.actions.setData(data));
     }
 }
 
