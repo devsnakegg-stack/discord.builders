@@ -5,10 +5,11 @@ import { select_styles } from './Select';
 import { Dispatch, SetStateAction, useEffect, useState } from 'react';
 import { libs } from '../libs.config';
 import { ClientFunction, IncludeCallback } from 'ejs';
-import { RootState } from './state';
+import { actions, RootState } from './state';
 import { OnChangeValue } from 'react-select/dist/declarations/src/types';
 import { Component } from 'components-sdk';
 import { useTranslation } from 'react-i18next';
+import { useDispatch } from 'react-redux';
 
 const codegenModules: {
     [name: string]: { default: ClientFunction };
@@ -40,11 +41,23 @@ export function Codegen({state, page, setPage} : {
     page: string,
     setPage: (page: string) => void
 }) {
+    const dispatch = useDispatch();
+    const [pastedJSON, setPastedJSON] = useState('');
 
     // In this scope of code null === JSON, this may change in the future
     const libSelected = page === '200.home' ? 'json' : page;
     const {t} = useTranslation("website");
     const setLibSelected = (lib: string) => setPage(lib === 'json' ? '200.home' : lib);
+
+    const importJSON = () => {
+        try {
+            const parsed = JSON.parse(pastedJSON);
+            dispatch(actions.setData(parsed));
+            setPastedJSON('');
+        } catch (e) {
+            alert('Invalid JSON');
+        }
+    };
 
     const selectOptions: selectOption[] = [
         {
@@ -84,6 +97,23 @@ export function Codegen({state, page, setPage} : {
             <div className={Styles.data}>
                 <CodeBlock text={data} language={language} showLineNumbers={false} theme={dracula} />
             </div>
+
+            <p style={{marginBottom: '0.5rem', marginTop: '2rem'}}>{t('codegen.import', {defaultValue: 'Import JSON'})}</p>
+            <textarea
+                className={Styles.input}
+                style={{minHeight: '100px', fontFamily: 'monospace'}}
+                placeholder={t('codegen.import_placeholder', {defaultValue: 'Paste JSON here...'})}
+                value={pastedJSON}
+                onChange={(e) => setPastedJSON(e.target.value)}
+            />
+            <button
+                className={Styles.button}
+                style={{marginTop: '1rem', width: '100%'}}
+                onClick={importJSON}
+                disabled={!pastedJSON.trim()}
+            >
+                {t('codegen.import_button', {defaultValue: 'Import and Test'})}
+            </button>
         </>
     );
 }
